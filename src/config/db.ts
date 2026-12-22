@@ -11,5 +11,5 @@ export const initDB = async () => {
   const schemaPath = path.join(process.cwd(), "schema.sql");
   const sql = fs.readFileSync(schemaPath, "utf-8");
   await pool.query(sql);
-  console.log("Database tables are ready");
+  console.log("Database  connected");
 };

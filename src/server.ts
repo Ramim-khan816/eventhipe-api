@@ -2,7 +2,7 @@ import app from "./app";
 import { env } from "./config/env";
 import { initDB } from "./config/db";
 
-const startServer = async () => {
+const Server = async () => {
   await initDB();
 
   app.listen(env.port, () => {
@@ -10,4 +10,5 @@ const startServer = async () => {
   });
 };
 
+Server()
 
