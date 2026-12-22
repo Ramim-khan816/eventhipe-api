@@ -2,12 +2,7 @@
 
 An Event & Ticket Booking backend. Organizers create events, attendees book tickets, and the API keeps the seat count correct.
 
-- **Live URL:** `https://your-app.onrender.com` _(add after deployment)_
-- **Interview Video:** `https://drive.google.com/...` _(add your link)_
 
-## Tech Stack
-
-Node.js 22 · TypeScript (strict) · Express 5 · PostgreSQL (`pg` Pool, raw SQL, no ORM) · bcrypt · jsonwebtoken · NeonDB
 
 ## Folder Structure
 
@@ -27,19 +22,11 @@ src/
 
 Flow of every request: `route → controller → service → repository`. Only the repository runs SQL.
 
-## Setup
 
-1. Clone and install
 
-   ```bash
-   git clone <your-repo-url>
-   cd eventhive-api
-   npm install
-   ```
+ 
 
-2. Create a database on [NeonDB](https://neon.tech) and copy its connection string.
-
-3. Create a `.env` file (see `.env.example`)
+ Create a `.env` file (see `.env.example`)
 
    ```env
    PORT=5000
@@ -48,9 +35,9 @@ Flow of every request: `route → controller → service → repository`. Only t
    JWT_EXPIRES_IN=7d
    ```
 
-4. Create the tables. Either paste `schema.sql` into the Neon SQL Editor, or just start the server (it runs `schema.sql` automatically on startup).
+ Create the tables. Either paste `schema.sql` into the Neon SQL Editor, or just start the server (it runs `schema.sql` automatically on startup).
 
-5. Run
+ Run
 
    ```bash
    npm run dev        # development
