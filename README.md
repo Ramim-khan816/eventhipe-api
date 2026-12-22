@@ -26,14 +26,7 @@ Flow of every request: `route → controller → service → repository`. Only t
 
  
 
- Create a `.env` file (see `.env.example`)
-
-   ```env
-   PORT=5000
-   DATABASE_URL=postgresql://user:password@ep-xxxx.region.aws.neon.tech/neondb?sslmode=require
-   JWT_SECRET=change_this_to_a_long_random_secret
-   JWT_EXPIRES_IN=7d
-   ```
+  
 
  Create the tables. Either paste `schema.sql` into the Neon SQL Editor, or just start the server (it runs `schema.sql` automatically on startup).
 

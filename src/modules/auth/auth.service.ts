@@ -15,7 +15,7 @@ type SignupData = {
 export const signup = async (data: SignupData) => {
   const existingUser = await authRepository.findUserByEmail(data.email);
   if (existingUser) {
-    throw new AppError(409, "Email is already registered");
+    throw new Error("Email is already registered");
   }
 
   const hashedPassword = await bcrypt.hash(data.password, 10);
