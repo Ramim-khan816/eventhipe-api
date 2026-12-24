@@ -26,7 +26,7 @@ export type Event = {
 };
 
 export const createEvent = async (data: EventInput, organizerId: number) => {
-  const result = await pool.query<Event>(
+  const result = await pool.query (
     `INSERT INTO events
       (title, description, category, date, location, total_seats, available_seats, price, organizer_id)
      VALUES ($1, $2, $3, $4, $5, $6, $6, $7, $8)
@@ -45,13 +45,13 @@ export const createEvent = async (data: EventInput, organizerId: number) => {
   return result.rows[0];
 };
 
-export const findAllEvents = async (search?: string): Promise<Event[]> => {
+export const findAllEvents = async (search?: string)  => {
   if (search) {
     const escaped = search.replace(/[\\%_]/g, "\\$&");
     const result = await pool.query<Event>(
       `SELECT * FROM events
        WHERE title ILIKE $1 OR description ILIKE $1
-       ORDER BY created_at DESC, id DESC`,
+       `,
       [`%${escaped}%`]
     );
     return result.rows;

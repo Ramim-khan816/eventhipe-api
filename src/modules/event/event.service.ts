@@ -13,7 +13,7 @@ export const getAllEvents = async (search?: string) => {
 export const getEventById = async (id: string) => {
   const row = await eventRepository.findEventWithOrganizer(id);
   if (!row) {
-    throw new AppError(404, "Event not found");
+    throw new Error("Event not found");
   }
 
   return {
@@ -40,11 +40,11 @@ export const getEventById = async (id: string) => {
 export const updateEvent = async (id: string, userId: number, data: EventInput) => {
   const event = await eventRepository.findEventById(id);
   if (!event) {
-    throw new AppError(404, "Event not found");
+    throw new Error("Event not found");
   }
 
   if (event.organizer_id !== userId) {
-    throw new AppError(403, "You can only update your own events");
+    throw new Error("You can only update your own events");
   }
 
   const fieldsToUpdate: Record<string, unknown> = { ...data };
@@ -54,7 +54,7 @@ export const updateEvent = async (id: string, userId: number, data: EventInput) 
     const newAvailableSeats = data.total_seats - sold;
 
     if (newAvailableSeats < 0) {
-      throw new AppError(400, "total_seats cannot be lower than the tickets already sold");
+      throw new Error( "total_seats cannot be lower than the tickets already sold");
     }
 
     fieldsToUpdate.available_seats = newAvailableSeats;
@@ -66,16 +66,16 @@ export const updateEvent = async (id: string, userId: number, data: EventInput) 
 export const deleteEvent = async (id: string, userId: number) => {
   const event = await eventRepository.findEventById(id);
   if (!event) {
-    throw new AppError(404, "Event not found");
+    throw new Error( "Event not found");
   }
 
   if (event.organizer_id !== userId) {
-    throw new AppError(403, "You can only delete your own events");
+    throw new Error( "You can only delete your own events");
   }
 
   const confirmedBookings = await eventRepository.countConfirmedBookings(id);
   if (confirmedBookings > 0) {
-    throw new AppError(400, "Cannot delete an event that has confirmed bookings");
+    throw new Error( "Cannot delete an event that has confirmed bookings");
   }
 
   await eventRepository.deleteEvent(id);

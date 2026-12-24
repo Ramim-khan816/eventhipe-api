@@ -1,52 +1,159 @@
+ 
 import type { Request, Response } from "express";
-import { sendResponse } from "../../utils/sendResponse";
 import * as eventService from "./event.service";
 
+ 
 export const createEvent = async (req: Request, res: Response) => {
-  const body = req.body || {};
-  const event = await eventService.createEvent(
-    {
-      title: body.title,
-      description: body.description,
-      category: body.category,
-      date: body.date,
-      location: body.location,
-      total_seats: body.total_seats,
-      price: body.price,
-    },
-    req.user!.id
-  );
-  sendResponse(res, 201, "Event created successfully", event);
+  try {
+    const {
+      title,
+      description,
+      category,
+      date,
+      location,
+      total_seats,
+      price
+    } = req.body;
+
+    const event = await eventService.createEvent(
+      {
+        title,
+        description,
+        category,
+        date,
+        location,
+        total_seats,
+        price
+      },
+      req.user!.id
+    );
+
+    res.status(201).json({
+      success: true,
+      message: "Event created successfully",
+      data: event
+    });
+
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error?.message 
+    });
+  }
 };
 
+
+ 
 export const getAllEvents = async (req: Request, res: Response) => {
-  const search = typeof req.query.search === "string" ? req.query.search.trim() : undefined;
-  const events = await eventService.getAllEvents(search);
-  sendResponse(res, 200, "Events retrieved successfully", events);
+  try {
+    const { search } = req.query;
+
+    const events = await eventService.getAllEvents();
+
+    res.status(200).json({
+      success: true,
+      message: "Events retrieved successfully",
+      data: events
+    });
+
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message:  error.message  
+    });
+  }
 };
 
+
+ 
 export const getEventById = async (req: Request, res: Response) => {
-  const event = await eventService.getEventById(String(req.params.id));
-  sendResponse(res, 200, "Event retrieved successfully", event);
+  try {
+    const { id } = req.params;
+
+    const event = await eventService.getEventById(String(id));
+
+    res.status(200).json({
+      success: true,
+      message: "Event retrieved successfully",
+      data: event
+    });
+
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message:  error.message
+    });
+  }
 };
 
+
+ 
 export const updateEvent = async (req: Request, res: Response) => {
-  const body = req.body || {};
-  const fields = {
-    title: body.title,
-    description: body.description,
-    category: body.category,
-    date: body.date,
-    location: body.location,
-    total_seats: body.total_seats,
-    price: body.price,
-  };
-  const data = Object.fromEntries(Object.entries(fields).filter(([, value]) => value !== undefined));
-  const event = await eventService.updateEvent(String(req.params.id), req.user!.id, data);
-  sendResponse(res, 200, "Event updated successfully", event);
+  try {
+    const {
+      title,
+      description,
+      category,
+      date,
+      location,
+      total_seats,
+      price
+    } = req.body;
+
+    const fields = {
+      title,
+      description,
+      category,
+      date,
+      location,
+      total_seats,
+      price
+    };
+
+    const data = Object.fromEntries(
+      Object.entries(fields).filter(
+        ([, value]) => value !== undefined
+      )
+    );
+
+    const event = await eventService.updateEvent(
+      String(req.params.id),
+      req.user!.id,
+      data
+    );
+
+    res.status(200).json({
+      success: true,
+      message: "Event updated successfully",
+      data: event
+    });
+
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message: error.message  
+    });
+  }
 };
 
+
+ 
 export const deleteEvent = async (req: Request, res: Response) => {
-  await eventService.deleteEvent(String(req.params.id), req.user!.id);
-  sendResponse(res, 200, "Event deleted successfully", null);
+  try {
+    const { id } = req.params;
+
+     await eventService.deleteEvent(String(id), req.user!.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Event deleted successfully",
+      data: null
+    });
+
+  } catch (error: any) {
+    res.status(500).json({
+      success: false,
+      message:error.message 
+    });
+  }
 };

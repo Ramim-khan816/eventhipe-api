@@ -13,7 +13,7 @@ export const auth = (...allowedRoles: string[]) => {
 
     const token = header.replace(/^Bearer\s+/i, "").trim();
     if (!token) {
-      throw new AppError(401, "Authorization token is required");
+      throw new Error("Authorization token is required");
     }
 
     let decoded;

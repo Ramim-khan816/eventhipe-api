@@ -2,7 +2,7 @@
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { env } from "../../config/env";
-import { AppError } from "../../utils/AppError";
+ 
 import * as authRepository from "./auth.repository";
 
 type SignupData = {

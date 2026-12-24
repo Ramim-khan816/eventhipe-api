@@ -11,8 +11,8 @@ export type User = {
 };
 
 export const findUserByEmail = async (email: string) => {
-  const result = await pool.query("SELECT * FROM users WHERE email = LOWER($1)", [email]);
-  return result.rows[0] || null;
+  const result = await pool.query(`SELECT * FROM users WHERE email = LOWER($1)`, [email]);
+  return result.rows[0] ;
 };
 
 export const createUser = async (

@@ -3,17 +3,72 @@ import { sendResponse } from "../../utils/sendResponse";
 import * as bookingService from "./booking.service";
 
 export const createBooking = async (req: Request, res: Response) => {
-  const { event_id, tickets_booked } = req.body || {};
+  
+   
+    try {
+     const { event_id, tickets_booked } = req.body  ;
   const booking = await bookingService.createBooking(req.user!.id, event_id, tickets_booked);
-  sendResponse(res, 201, "Tickets booked successfully", booking);
+
+    res.status(200).json({
+      success: true,
+      message: "Tickets booked successfully",
+      data: booking
+  }) 
+  
+} catch (error: any) {
+     res.status(401).json({
+      success: false,
+      message: error.message,
+      data: null 
+  });
+  }
+
+
+  
 };
 
 export const getMyBookings = async (req: Request, res: Response) => {
-  const bookings = await bookingService.getMyBookings(req.user!.id);
-  sendResponse(res, 200, "Bookings retrieved successfully", bookings);
+   
+
+   try {
+      
+   const bookings = await bookingService.getMyBookings(req.user!.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Bookings retrieved successfully",
+      data: bookings
+  }) 
+  
+} catch (error: any) {
+     res.status(401).json({
+      success: false,
+      message: error.message,
+      data: null 
+  });
+  }
+
 };
 
 export const cancelBooking = async (req: Request, res: Response) => {
   const booking = await bookingService.cancelBooking(String(req.params.id), req.user!.id);
-  sendResponse(res, 200, "Booking cancelled successfully", booking);
+
+  try {
+      
+   const bookings = await bookingService.getMyBookings(req.user!.id);
+
+    res.status(200).json({
+      success: true,
+      message: "Booking cancelled successfully",
+      data: booking
+  }) 
+  
+} catch (error: any) {
+     res.status(401).json({
+      success: false,
+      message: error.message,
+      data: null 
+  });
+  }
+
 };

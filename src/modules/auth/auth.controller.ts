@@ -1,18 +1,50 @@
-import express, { type Request, type Response } from "express"
+
+import type { Request, Response } from "express";
+
  
-import { sendResponse } from "../../utils/sendResponse";
 import * as authService from "./auth.service";
 
 export const signup = async (req: Request, res: Response) => {
-  const { name, email, password, role } = req.body || {};
-  const user = await authService.signup({ name, email, password, role });
-  sendResponse(res, 201, "User registered successfully", user);
+  try {
+    const { name, email, password, role } = req.body || {};
+
+    const user = await authService.signup({
+      name, email, password, role
+    });
+
+     res.status(200).json({
+      success: true,
+      message: "User registered successfully",
+      data: user
+  });
+
+  } catch (error: any) {
+     res.status(401).json({
+      success: false,
+      message: error.message,
+      data: null 
+  });
+  }
 };
 
 export const login = async (req: Request, res: Response) => {
-  const { email, password } = req.body || {};
-  const result = await authService.login(email, password);
+  try {
+    const { email, password } = req.body || {};
 
+    const result = await authService.login(email, password);
 
-  sendResponse(res, 200, "Login successful", result);
+    res.status(200).json({
+      success: true,
+      message: "Login successful",
+      data:result
+
+  }) 
+  
+} catch (error: any) {
+     res.status(401).json({
+      success: false,
+      message: error.message,
+      data: null 
+  });
+  }
 };

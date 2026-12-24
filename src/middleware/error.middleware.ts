@@ -1,60 +1,70 @@
+
 import type { Request, Response, NextFunction } from "express";
 import { AppError } from "../utils/AppError";
 
-export const notFoundHandler = (req: Request, res: Response) => {
+export const notFoundHandler = (req: Request,res: Response) => {
   res.status(404).json({
     success: false,
     message: "Route not found",
+    data: null
   });
 };
 
-export const errorHandler = (
-  err: any,
-  req: Request,
-  res: Response,
-  next: NextFunction
-) => {
+
+export const errorHandler = (err: any, req: Request, res: Response, next: NextFunction) => {
+
+   
   if (err instanceof AppError) {
-    const body: { success: boolean; message: string; errors?: unknown } = {
+    return res.status(err.statusCode).json({
       success: false,
       message: err.message,
-    };
-    if (err.errors) {
-      body.errors = err.errors;
-    }
-    return res.status(err.statusCode).json(body);
+      errors: err.errors || null,
+      data: null
+    });
   }
 
+  // Invalid JSON Error
   if (err.type === "entity.parse.failed") {
     return res.status(400).json({
       success: false,
       message: "Invalid JSON in request body",
+      data: null
     });
   }
 
+  // Duplicate Entry Error
   if (err.code === "23505") {
     return res.status(409).json({
       success: false,
       message: "This record already exists",
+      data: null
     });
   }
 
-  if (typeof err.code === "string" && (err.code.startsWith("22") || err.code.startsWith("23"))) {
+  // Database Validation Error
+  if (
+    typeof err.code === "string" &&
+    (err.code.startsWith("22") || err.code.startsWith("23"))
+  ) {
     return res.status(400).json({
       success: false,
       message: "Validation Error",
       errors: [
         {
           field: err.column || err.constraint || "request",
-          message: "Invalid or missing value",
-        },
+          message: "Invalid or missing value"
+        }
       ],
+      data: null
     });
   }
 
+  // Internal Server Error
   console.error(err);
-  res.status(500).json({
+
+  return res.status(500).json({
     success: false,
     message: "Internal Server Error",
+    data: null
   });
 };
